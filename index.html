@@ -392,7 +392,7 @@ textarea.nbtext { min-height: 160px; }
 <script>
 "use strict";
 /* ============================================================ storage & crypto */
-const APPV = "c8b7132b385a";
+const APPV = "083aef04d055";
 const LS = {
   get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
   set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} },
@@ -1200,7 +1200,7 @@ async function shotBytes(f) {
   try { return await openBox(await getBin(shotPath(f))); }
   catch (e) {
     if (!NB_SHOT.test(f) || !REPO || !LS.get("as_tok", "")) throw e;
-    const r = await ghApi(`contents/s/${f}.bin`, { headers: { Accept: "application/vnd.github.raw" } });
+    const r = await ghApi(`contents/${f.includes(":") ? f.replace(":", "/s/") : "s/" + f}.bin`, { headers: { Accept: "application/vnd.github.raw" } });
     if (!r.ok) throw e;
     const buf = await r.arrayBuffer();
     try { await (await caches.open(SW_CACHE)).put(absUrl(shotPath(f)), new Response(buf.slice(0))); } catch (x) {}
